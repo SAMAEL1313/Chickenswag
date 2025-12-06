@@ -70,7 +70,7 @@ body {
 /* ENEMY (CAR) */
 .enemy {
   width: 70px;
-  height: 85px;
+  height: 86px;
   position: absolute;
   top: -150px;
   background-image: url('https://i.pinimg.com/474x/98/65/9b/98659b00a2c02e4efa0d31c83b126779.jpg');
