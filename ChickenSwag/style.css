@@ -1,0 +1,135 @@
+body {
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+#game {
+  width: 420px;
+  height: 650px;
+  background-image: url("https://static.vecteezy.com/system/resources/thumbnails/041/714/426/small/ai-generated-empty-road-in-the-desert-on-a-transparent-background-png.png");
+  background-size: cover;
+  background-position: center;
+  border: 2px solid #333;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 25px #000;
+}
+
+/* MENU SCREEN */
+#menu {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  z-index: 5;
+}
+
+#play-btn {
+  background: #222;
+  padding: 15px 35px;
+  border-radius: 10px;
+  margin: 20px auto 0;
+  border: 2px solid #777;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+  width: fit-content;
+}
+
+#play-btn:hover {
+  background: #333;
+  transform: scale(1.1);
+}
+
+/* PLAYER (CHICKEN) */
+#player {
+  width: 55px;
+  height: 55px;
+  position: absolute;
+  bottom: 20px;
+  left: 185px;
+  background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQci9pUjHeHzKS9C-QJLbsjwWwSBIjJ4c53kw&s');
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 10px white);
+  display: none;
+}
+
+/* ENEMY (CAR) */
+.enemy {
+  width: 70px;
+  height: 130px;
+  position: absolute;
+  top: -150px;
+  background-image: url('https://i.pinimg.com/474x/98/65/9b/98659b00a2c02e4efa0d31c83b126779.jpg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 10px red);
+}
+
+#score {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  font-size: 20px;
+  color: white;
+  display: none;
+}
+
+#pause-btn {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: #222;
+  padding: 8px 15px;
+  border-radius: 6px;
+  color: white;
+  border: 2px solid #666;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+  display: none;
+}
+
+#pause-btn:hover {
+  background: #333;
+  transform: scale(1.05);
+}
+
+#game-over {
+  display: none;
+  position: absolute;
+  top: 38%;
+  width: 100%;
+  text-align: center;
+  color: #ff4444;
+  font-size: 42px;
+}
+
+#retry {
+  display: none;
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #222;
+  padding: 12px 25px;
+  border-radius: 8px;
+  color: white;
+  border: 2px solid #666;
+  cursor: pointer;
+  font-size: 20px;
+  transition: 0.2s;
+}
