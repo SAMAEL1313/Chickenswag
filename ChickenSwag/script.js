@@ -57,7 +57,6 @@ function spawnEnemy() {
   enemies.push({ el: e, y: -150 });
 }
 
-// fixed: corrected enemy dimensions for accurate collision detection
 function checkCollision(px, py, ex, ey) {
   return ex < px + 55 && ex + 70 > px && ey < py + 55 && ey + 87 > py;
 }
