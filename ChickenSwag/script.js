@@ -24,12 +24,16 @@ let spawnTimer = null;
 let scoreRate = 60;
 
 const sfx = {
-  hit: new Audio("https://cdn.pixabay.com/audio/2022/03/15/audio_cafbaa2e48.mp3"),
-  level: new Audio("https://cdn.pixabay.com/audio/2022/03/15/audio_3aeb2b2c58.mp3"),
+  hit: new Audio(
+    "https://cdn.pixabay.com/audio/2022/03/15/audio_cafbaa2e48.mp3"
+  ),
+  level: new Audio(
+    "https://cdn.pixabay.com/audio/2022/03/15/audio_3aeb2b2c58.mp3"
+  ),
 };
 
-document.addEventListener("keydown", e => keys[e.key] = true);
-document.addEventListener("keyup", e => keys[e.key] = false);
+document.addEventListener("keydown", (e) => (keys[e.key] = true));
+document.addEventListener("keyup", (e) => (keys[e.key] = false));
 
 function movePlayer() {
   if (!alive || paused) return;
@@ -53,13 +57,9 @@ function spawnEnemy() {
   enemies.push({ el: e, y: -150 });
 }
 
+// fixed: corrected enemy dimensions for accurate collision detection
 function checkCollision(px, py, ex, ey) {
-  return (
-    ex < px + 55 &&
-    ex + 70 > px &&
-    ey < py + 55 &&
-    ey + 130 > py
-  );
+  return ex < px + 55 && ex + 70 > px && ey < py + 55 && ey + 87 > py;
 }
 
 function gameOver() {
@@ -78,7 +78,7 @@ function update() {
 
   movePlayer();
 
-  enemies.forEach(obj => {
+  enemies.forEach((obj) => {
     obj.y += enemySpeed;
     obj.el.style.top = obj.y + "px";
 
@@ -109,22 +109,21 @@ function startScoreCounter() {
       sfx.level.play();
 
       /* Speed up score gain */
-      scoreRate = Math.max(15, scoreRate - 10); 
+      scoreRate = Math.max(15, scoreRate - 10);
       startScoreCounter();
     }
-
   }, scoreRate);
 }
 
 function startGame() {
   menu.style.display = "none";
 
-  enemies.forEach(e => e.el.remove());
+  enemies.forEach((e) => e.el.remove());
   enemies = [];
 
   score = 0;
   enemySpeed = 4;
-  scoreRate = 60;   // reset score speed
+  scoreRate = 60; // reset score speed
   alive = true;
   paused = false;
 
@@ -151,7 +150,7 @@ pauseBtn.onclick = () => {
   paused = !paused;
   pauseBtn.textContent = paused ? "RESUME" : "PAUSE";
   if (!paused) update();
-}
+};
 
 retryBtn.onclick = startGame;
 playBtn.onclick = startGame;
